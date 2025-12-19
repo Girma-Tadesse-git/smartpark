@@ -1,0 +1,120 @@
+/* Reservation Popup Overlay */
+.reservation-popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  backdrop-filter: blur(2px);
+}
+
+/* Popup Container */
+.reservation-popup-container {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  width: 90%;
+  max-width: 800px;
+  max-height: 90vh;
+  overflow: hidden;
+  animation: popupSlideIn 0.3s ease-out;
+}
+
+@keyframes popupSlideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Popup Header */
+.reservation-popup-header {
+  background-color: #2c3e50;
+  color: white;
+  padding: 1.5rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #34495e;
+}
+
+.reservation-popup-header h3 {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.reservation-popup-close {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 2rem;
+  cursor: pointer;
+  padding: 0;
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background-color 0.2s ease;
+}
+
+.reservation-popup-close:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Popup Content */
+.reservation-popup-content {
+  padding: 2rem;
+  max-height: calc(90vh - 100px);
+  overflow-y: auto;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .reservation-popup-container {
+    width: 95%;
+    max-height: 95vh;
+  }
+  
+  .reservation-popup-header {
+    padding: 1rem 1.5rem;
+  }
+  
+  .reservation-popup-header h3 {
+    font-size: 1.2rem;
+  }
+  
+  .reservation-popup-content {
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .reservation-popup-container {
+    width: 98%;
+    max-height: 98vh;
+  }
+  
+  .reservation-popup-header {
+    padding: 0.75rem 1rem;
+  }
+  
+  .reservation-popup-header h3 {
+    font-size: 1.1rem;
+  }
+  
+  .reservation-popup-content {
+    padding: 1rem;
+  }
+}

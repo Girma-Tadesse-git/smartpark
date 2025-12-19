@@ -1,0 +1,613 @@
+/* OwnerFindParkingNearMe.css - Modern UI/UX */
+
+/* Import Leaflet CSS */
+@import url('https://unpkg.com/leaflet@1.7.1/dist/leaflet.css');
+@import url('https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.css');
+
+:root {
+  --primary-color: #4285f4;
+  --primary-dark: #3367d6;
+  --secondary-color: #34a853;
+  --accent-color: #fbbc05;
+  --danger-color: #ea4335;
+  --light-gray: #f8f9fa;
+  --medium-gray: #e9ecef;
+  --dark-gray: #495057;
+  --text-color: #212529;
+  --white: #ffffff;
+  --shadow: 0 8px 32px rgba(66,133,244,0.10);
+  --radius: 16px;
+  --transition: all 0.3s cubic-bezier(.4,0,.2,1);
+  --header-gradient: linear-gradient(90deg, #4285f4 0%, #34a853 100%);
+  --glass-bg: rgba(255,255,255,0.7);
+  --glass-blur: blur(12px);
+  --font-family: 'Inter', 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+/* Using unique class names with 'owner-' prefix to avoid conflicts */
+
+.owner-find-parking-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 24px;
+  font-family: var(--font-family);
+  color: var(--text-color);
+  background: var(--light-gray);
+}
+
+.owner-find-parking-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+  padding: 32px 24px;
+  border-radius: var(--radius);
+  background: var(--header-gradient);
+  box-shadow: var(--shadow);
+  color: var(--white);
+  position: relative;
+  overflow: hidden;
+}
+
+.owner-find-parking-title {
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--white);
+  margin: 0;
+  letter-spacing: 1.5px;
+  font-family: var(--font-family);
+  text-shadow: 0 2px 8px rgba(66,133,244,0.18);
+}
+
+.owner-find-parking-header-buttons {
+  display: flex;
+  gap: 18px;
+}
+
+.owner-find-parking-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  background: rgba(255,255,255,0.15);
+  color: var(--white);
+  border: none;
+  border-radius: var(--radius);
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 2px 8px rgba(66,133,244,0.10);
+  min-height: 48px;
+  font-size: 1rem;
+  backdrop-filter: var(--glass-blur);
+}
+
+.owner-find-parking-button:hover {
+  background: rgba(255,255,255,0.25);
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 6px 24px rgba(66,133,244,0.18);
+}
+
+.owner-find-parking-button:disabled {
+  background: rgba(255,255,255,0.10);
+  color: var(--medium-gray);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.owner-find-parking-button-secondary {
+  background: rgba(52,168,83,0.15);
+  color: var(--white);
+  border: 1px solid var(--secondary-color);
+}
+
+.owner-find-parking-button-secondary:hover {
+  background: rgba(52,168,83,0.25);
+  color: var(--white);
+  border-color: var(--primary-dark);
+}
+
+.owner-find-parking-button-success {
+  background: rgba(40,167,69,0.15);
+  color: var(--white);
+}
+
+.owner-find-parking-button-success:hover {
+  background: rgba(40,167,69,0.25);
+}
+
+.owner-find-parking-spinner {
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(255,255,255,0.3);
+  border-radius: 50%;
+  border-top-color: var(--white);
+  animation: spin 1s linear infinite;
+  margin-right: 10px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Import Leaflet CSS */
+@import url('https://unpkg.com/leaflet@1.7.1/dist/leaflet.css');
+@import url('https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.css');
+
+/* Filters section */
+.owner-find-parking-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-bottom: 32px;
+  padding: 24px;
+  background: var(--glass-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  backdrop-filter: var(--glass-blur);
+  position: relative;
+  z-index: 5;
+}
+
+.owner-find-parking-form-group {
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.owner-find-parking-search-group {
+  flex: 2;
+  min-width: 320px;
+}
+
+.owner-find-parking-form-label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: var(--dark-gray);
+  font-size: 1rem;
+}
+
+.owner-find-parking-form-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1.5px solid var(--medium-gray);
+  border-radius: var(--radius);
+  font-size: 1rem;
+  transition: var(--transition);
+  background: var(--white);
+}
+
+.owner-find-parking-form-input:focus {
+  border-color: var(--primary-color);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(66,133,244,0.12);
+}
+
+.owner-find-parking-search-container {
+  position: relative;
+  z-index: 10;
+}
+
+.owner-find-parking-search-results {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--glass-bg);
+  border: 1.5px solid var(--medium-gray);
+  border-radius: 0 0 var(--radius) var(--radius);
+  box-shadow: var(--shadow);
+  z-index: 3000;
+  max-height: 320px;
+  overflow-y: auto;
+  backdrop-filter: var(--glass-blur);
+}
+
+.owner-find-parking-search-result-item {
+  padding: 16px;
+  border-bottom: 1px solid var(--medium-gray);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.owner-find-parking-search-result-item:hover {
+  background: var(--light-gray);
+}
+
+.owner-find-parking-search-result-name {
+  font-weight: 700;
+  margin-bottom: 4px;
+  font-size: 1rem;
+}
+
+.owner-find-parking-search-result-coords {
+  font-size: 0.9rem;
+  color: var(--dark-gray);
+}
+
+.owner-find-parking-search-action {
+  margin-top: 16px;
+}
+
+.owner-find-parking-location-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-bottom: 24px;
+  padding: 18px 24px;
+  background: var(--glass-bg);
+  border-left: 6px solid var(--primary-color);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  box-shadow: var(--shadow);
+  font-size: 1rem;
+  backdrop-filter: var(--glass-blur);
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.owner-find-parking-location-text,
+.owner-find-parking-coordinates {
+  margin: 0;
+  font-size: 1rem;
+}
+
+/* Map container */
+.owner-find-parking-map-container {
+  height: 540px;
+  margin-bottom: 40px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  position: relative;
+  z-index: 1;
+}
+
+.owner-find-parking-map {
+  height: 100%;
+  width: 100%;
+}
+
+/* Parking slots list */
+.owner-find-parking-slot-list {
+  margin-bottom: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.owner-find-parking-slot-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 28px;
+  margin-bottom: 0;
+  background: var(--glass-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: var(--transition);
+  font-family: var(--font-family);
+  animation: slotFadeIn 0.7s cubic-bezier(.4,0,.2,1);
+  border: 2px solid transparent;
+  backdrop-filter: var(--glass-blur);
+}
+
+@keyframes slotFadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.owner-find-parking-slot-item:hover {
+  border-color: var(--primary-color);
+  box-shadow: 0 8px 32px rgba(66,133,244,0.18);
+  background: rgba(255,255,255,0.85);
+}
+
+.owner-find-parking-selected {
+  border-left: 8px solid var(--primary-color);
+  box-shadow: 0 12px 32px rgba(66,133,244,0.18);
+  background: rgba(66,133,244,0.08);
+}
+
+.owner-find-parking-nearest {
+  border-left: 8px solid var(--secondary-color);
+  box-shadow: 0 12px 32px rgba(52,168,83,0.18);
+  background: rgba(52,168,83,0.08);
+}
+
+.owner-find-parking-slot-info {
+  flex: 1;
+}
+
+.owner-find-parking-slot-name {
+  font-size: 22px;
+  font-weight: 800;
+  margin: 0 0 10px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-family);
+}
+
+.owner-find-parking-slot-address {
+  font-size: 1rem;
+  color: var(--dark-gray);
+  margin: 0 0 6px 0;
+}
+
+.owner-find-parking-slot-agent {
+  font-size: 0.95rem;
+  color: var(--dark-gray);
+  margin: 0;
+}
+
+.owner-find-parking-distance {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  min-width: 90px;
+}
+
+.owner-find-parking-distance-value {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin: 0;
+}
+
+.owner-find-parking-distance-label {
+  font-size: 0.95rem;
+  color: var(--dark-gray);
+  margin: 0;
+}
+
+.owner-find-parking-nearest-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  background: var(--secondary-color);
+  color: var(--white);
+  font-size: 0.95rem;
+  border-radius: 14px;
+  margin-left: 10px;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(52,168,83,0.10);
+}
+
+.owner-find-parking-no-slots {
+  text-align: center;
+  padding: 48px 24px;
+  background: var(--glass-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  font-size: 1.1rem;
+  color: var(--dark-gray);
+  backdrop-filter: var(--glass-blur);
+}
+
+.owner-find-parking-no-slots-icon {
+  font-size: 56px;
+  margin-bottom: 18px;
+}
+
+.owner-find-parking-no-slots p {
+  margin: 10px 0;
+  color: var(--dark-gray);
+}
+
+.owner-find-parking-reservation-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px;
+  background: var(--glass-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 32px;
+  backdrop-filter: var(--glass-blur);
+}
+
+.owner-find-parking-success {
+  font-weight: 700;
+  color: var(--secondary-color);
+  font-size: 1.1rem;
+}
+
+.owner-find-parking-reserve-button {
+  padding: 16px 32px;
+  background: var(--secondary-color);
+  color: var(--white);
+  border: none;
+  border-radius: var(--radius);
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: var(--shadow);
+  font-size: 1.1rem;
+}
+
+.owner-find-parking-reserve-button:hover {
+  background: #2d9448;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(52,168,83,0.18);
+}
+
+/* Status indicators */
+.owner-find-parking-status-available {
+  color: var(--secondary-color);
+  font-weight: 700;
+}
+
+.owner-find-parking-status-occupied {
+  color: var(--danger-color);
+  font-weight: 700;
+}
+
+.owner-find-parking-status-reserved {
+  color: var(--accent-color);
+  font-weight: 700;
+}
+
+/* Floating Action Button for recenter */
+.owner-fab-recenter {
+  position: fixed;
+  bottom: 40px;
+  right: 40px;
+  background: var(--primary-color);
+  color: var(--white);
+  border: none;
+  border-radius: 50%;
+  width: 64px;
+  height: 64px;
+  box-shadow: 0 8px 32px rgba(66,133,244,0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+  cursor: pointer;
+  z-index: 2000;
+  transition: background 0.2s;
+}
+.owner-fab-recenter:hover {
+  background: var(--primary-dark);
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+  .owner-find-parking-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    padding: 24px 12px;
+  }
+  .owner-find-parking-title {
+    font-size: 28px;
+  }
+  .owner-find-parking-container {
+    padding: 24px 8px;
+  }
+  .owner-find-parking-map-container {
+    height: 340px;
+  }
+  .owner-find-parking-slot-item {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 600px) {
+  .owner-find-parking-header {
+    padding: 16px 4px;
+  }
+  .owner-find-parking-title {
+    font-size: 22px;
+  }
+  .owner-find-parking-container {
+    padding: 8px 2px;
+  }
+  .owner-find-parking-map-container {
+    height: 220px;
+  }
+  .owner-find-parking-slot-item {
+    padding: 10px;
+  }
+  .owner-fab-recenter {
+    width: 48px;
+    height: 48px;
+    font-size: 1.4rem;
+    bottom: 16px;
+    right: 16px;
+  }
+}
+
+/* Popup styles */
+.owner-find-parking-popup-buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.owner-find-parking-popup-buttons button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 700;
+  color: white;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(66,133,244,0.10);
+}
+
+.owner-find-parking-popup-buttons button:first-child {
+  background: var(--primary-color);
+}
+
+.owner-find-parking-popup-buttons button:last-child {
+  background: var(--secondary-color);
+}
+
+.owner-find-parking-popup-buttons button:hover {
+  opacity: 0.92;
+  transform: translateY(-1px) scale(1.04);
+}
+
+.selected-parking-info {
+  background: rgba(233,247,254,0.85);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 18px;
+  border-left: 6px solid #007bff;
+  box-shadow: 0 2px 8px rgba(66,133,244,0.10);
+}
+
+.selected-parking-info p {
+  margin: 0 0 10px 0;
+  font-size: 1rem;
+}
+
+.clear-selected-btn {
+  background: #6c757d;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.clear-selected-btn:hover {
+  background: #5a6268;
+}
+
+.selected-parking-info-map {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 1000;
+}
+
+.clear-selected-btn-map {
+  background: var(--white);
+  color: #333;
+  border: 1.5px solid #ccc;
+  border-radius: 8px;
+  padding: 12px 20px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+  transition: all 0.2s ease;
+}
+
+.clear-selected-btn-map:hover {
+  background: var(--light-gray);
+  transform: translateY(-1px) scale(1.04);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.10);
+}

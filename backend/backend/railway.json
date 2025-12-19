@@ -1,0 +1,14 @@
+{
+  "build": {
+    "builder": "nixpacks"
+  },
+  "deploy": {
+    "startCommand": "php artisan serve --host=0.0.0.0 --port=$PORT",
+    "healthcheckPath": "/api/health",
+    "healthcheckTimeout": 100
+  },
+  "variables": {
+    "PHP_VERSION": "8.2",
+    "COMPOSER_ALLOW_SUPERUSER": "1"
+  }
+}

@@ -1,0 +1,323 @@
+/* CheckInRow specific styles */
+.checkin-row {
+  transition: all 0.3s ease;
+}
+
+.checkin-row:hover {
+  background-color: #f8f9fa;
+}
+
+/* Row state transitions */
+.checkin-row.updating {
+  background-color: #fff3cd;
+  border-left: 3px solid #ffc107;
+}
+
+.checkin-row.success {
+  background-color: #d4edda;
+  border-left: 3px solid #28a745;
+  animation: successPulse 0.6s ease-out;
+}
+
+.checkin-row.error {
+  background-color: #f8d7da;
+  border-left: 3px solid #dc3545;
+  animation: errorShake 0.5s ease-out;
+}
+
+@keyframes successPulse {
+  0% {
+    background-color: #d4edda;
+    transform: scale(1);
+  }
+  50% {
+    background-color: #c3e6cb;
+    transform: scale(1.02);
+  }
+  100% {
+    background-color: #d4edda;
+    transform: scale(1);
+  }
+}
+
+@keyframes errorShake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+/* Enhanced status badges */
+.status-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: all 0.2s ease;
+}
+
+.status-badge.free {
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.status-badge.occupied {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+.status-badge.reserved {
+  background-color: #fff3cd;
+  color: #856404;
+  border: 1px solid #ffeaa7;
+}
+
+.status-badge.unknown {
+  background-color: #e2e3e5;
+  color: #383d41;
+  border: 1px solid #d6d8db;
+}
+
+/* Enhanced car plate input */
+.car-plate-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 2px solid #ced4da;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  text-transform: uppercase;
+  transition: all 0.2s ease;
+  background-color: #fff;
+}
+
+.car-plate-input:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+  background-color: #f8f9ff;
+}
+
+.car-plate-input:disabled {
+  background-color: #f8f9fa;
+  border-color: #e9ecef;
+  color: #6c757d;
+  cursor: not-allowed;
+}
+
+/* Enhanced occupied plate display */
+.occupied-plate-number {
+  display: inline-block;
+  padding: 8px 12px;
+  background-color: #f8f8f8;
+  border: 2px solid #dee2e6;
+  border-radius: 6px;
+  font-weight: 700;
+  color: #495057;
+  font-family: 'Courier New', monospace;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* Enhanced action buttons */
+.action-buttons {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.action-button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  min-width: 90px;
+  position: relative;
+  overflow: hidden;
+}
+
+.action-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.action-button:hover::before {
+  left: 100%;
+}
+
+.check-in-button {
+  background-color: #28a745;
+  color: white;
+  border: 2px solid #28a745;
+}
+
+.check-in-button:hover:not(:disabled) {
+  background-color: #218838;
+  border-color: #1e7e34;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(40, 167, 69, 0.3);
+}
+
+.check-in-button:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(40, 167, 69, 0.3);
+}
+
+.check-in-button:disabled {
+  background-color: #6c757d;
+  border-color: #6c757d;
+  cursor: not-allowed;
+  opacity: 0.65;
+  transform: none;
+  box-shadow: none;
+}
+
+.check-out-button {
+  background-color: #dc3545;
+  color: white;
+  border: 2px solid #dc3545;
+}
+
+.check-out-button:hover:not(:disabled) {
+  background-color: #c82333;
+  border-color: #bd2130;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(220, 53, 69, 0.3);
+}
+
+.check-out-button:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(220, 53, 69, 0.3);
+}
+
+.check-out-button:disabled {
+  background-color: #6c757d;
+  border-color: #6c757d;
+  cursor: not-allowed;
+  opacity: 0.65;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Processing state */
+.action-button.processing {
+  position: relative;
+  color: transparent;
+}
+
+.action-button.processing::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border: 2px solid transparent;
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* Reserved message styling */
+.reserved-message {
+  color: #856404;
+  font-style: italic;
+  font-weight: 500;
+  padding: 8px 12px;
+  background-color: #fff3cd;
+  border-radius: 4px;
+  border: 1px solid #ffeaa7;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .action-buttons {
+    flex-direction: column;
+    gap: 4px;
+  }
+  
+  .action-button {
+    width: 100%;
+    min-width: auto;
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+  
+  .car-plate-input {
+    font-size: 13px;
+    padding: 8px 10px;
+  }
+  
+  .occupied-plate-number {
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+}
+
+/* Accessibility improvements */
+.action-button:focus {
+  outline: 2px solid #007bff;
+  outline-offset: 2px;
+}
+
+.car-plate-input:focus {
+  outline: 2px solid #007bff;
+  outline-offset: 1px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .status-badge {
+    border-width: 2px;
+  }
+  
+  .action-button {
+    border-width: 3px;
+  }
+  
+  .car-plate-input {
+    border-width: 3px;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .checkin-row,
+  .action-button,
+  .car-plate-input,
+  .status-badge {
+    transition: none;
+  }
+  
+  .action-button::before {
+    display: none;
+  }
+  
+  @keyframes successPulse,
+  @keyframes errorShake,
+  @keyframes spin {
+    animation-duration: 0.01ms !important;
+  }
+}

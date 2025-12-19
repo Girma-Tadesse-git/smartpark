@@ -1,0 +1,489 @@
+/* CarRow Component Styles */
+.car-row {
+  transition: all 0.3s ease;
+}
+
+.car-row:hover {
+  background-color: #f8f9fa;
+}
+
+.car-row.editing {
+  background-color: #fff3cd;
+  border-left: 4px solid #ffc107;
+}
+
+.car-row.editing:hover {
+  background-color: #fff3cd;
+}
+
+/* Cell content styling */
+.plate-number {
+  font-weight: 600;
+  color: #2c3e50;
+  font-family: 'Courier New', monospace;
+}
+
+.car-make, .car-model {
+  color: #34495e;
+  font-weight: 500;
+}
+
+.car-color {
+  color: #7f8c8d;
+  text-transform: capitalize;
+}
+
+.unique-number {
+  font-family: 'Courier New', monospace;
+  color: #6c757d;
+  font-size: 0.9em;
+}
+
+.customer-name {
+  color: #2c3e50;
+  font-weight: 500;
+}
+
+.customer-phone {
+  color: #222222;
+ font-weight: 500;
+}
+
+/* Edit input styling */
+.edit-input {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 13px;
+  transition: all 0.3s ease;
+  background-color: #fff;
+}
+
+.edit-input:focus {
+  border-color: #3498db;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+}
+
+.edit-input.disabled {
+  background-color: #f8f9fa;
+  color: #6c757d;
+  cursor: not-allowed;
+}
+
+.edit-input::placeholder {
+  color: #adb5bd;
+  font-style: italic;
+}
+
+/* Actions cell */
+.actions-cell {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.edit-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Button styling */
+.edit-btn, .transfer-btn, .save-btn, .cancel-btn, .manage-btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 70px;
+  justify-content: center;
+}
+
+.edit-btn {
+  background-color: #3498db;
+  color: white;
+}
+
+.edit-btn:hover {
+  background-color: #2980b9;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(52, 152, 219, 0.3);
+}
+
+.transfer-btn {
+  background-color: #f39c12;
+  color: white;
+}
+
+.transfer-btn:hover {
+  background-color: #e67e22;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(243, 156, 18, 0.3);
+}
+
+.manage-btn {
+  background-color: #6c757d;
+  color: white;
+}
+
+.manage-btn:hover {
+  background-color: #5a6268;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(108, 117, 125, 0.3);
+}
+
+.save-btn {
+  background-color: #27ae60;
+  color: white;
+}
+
+.save-btn:hover:not(:disabled) {
+  background-color: #229954;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(39, 174, 96, 0.3);
+}
+
+.save-btn.transfer-save {
+  background-color: #9b59b6;
+}
+
+.save-btn.transfer-save:hover:not(:disabled) {
+  background-color: #8e44ad;
+  box-shadow: 0 2px 4px rgba(155, 89, 182, 0.3);
+}
+
+.cancel-btn {
+  background-color: #e74c3c;
+  color: white;
+}
+
+.cancel-btn:hover:not(:disabled) {
+  background-color: #c0392b;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(231, 76, 60, 0.3);
+}
+
+.save-btn:disabled,
+.cancel-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Loading state */
+.save-btn .fa-spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Manage Container and Popup Styles */
+.manage-container {
+  position: relative;
+  display: inline-block;
+}
+
+.action-popup {
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  min-width: 160px;
+  max-width: 200px;
+  overflow: hidden;
+  animation: popupFadeIn 0.2s ease-out;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* Popper.js arrow styles */
+.action-popup[data-popper-placement^='top'] > .popup-arrow {
+  bottom: -4px;
+}
+
+.action-popup[data-popper-placement^='bottom'] > .popup-arrow {
+  top: -4px;
+}
+
+.action-popup[data-popper-placement^='left'] > .popup-arrow {
+  right: -4px;
+}
+
+.action-popup[data-popper-placement^='right'] > .popup-arrow {
+  left: -4px;
+}
+
+.popup-arrow {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: white;
+  border: 1px solid #e0e0e0;
+  transform: rotate(45deg);
+  z-index: -1;
+}
+
+@keyframes popupFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.popup-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.popup-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #495057;
+  margin: 0;
+}
+
+.popup-close-btnn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 2px;
+  border-radius: 3px;
+  color: #6c757d;
+  font-size: 12px;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  position: absolute;
+   right: 10px;
+}
+
+.popup-close-btnn:hover {
+  background-color: #e9ecef;
+  color: #495057;
+}
+
+.popup-content {
+  padding: 4px 0;
+}
+
+.popup-btn {
+  width: 100%;
+  padding: 8px 12px;
+  border: none;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #495057;
+}
+
+.popup-btn:hover {
+  background-color: #f8f9fa;
+}
+
+.popup-btn.edit-option:hover {
+  background-color: #e3f2fd;
+  color: #1976d2;
+}
+
+.popup-btn.transfer-option:hover {
+  background-color: #fff3e0;
+  color: #f57c00;
+}
+
+.popup-btn i {
+  width: 14px;
+  text-align: center;
+  font-size: 11px;
+}
+
+.popup-btn span {
+  flex: 1;
+}
+
+/* Customer Transfer Form Styles */
+.customer-transfer-row {
+  background-color: #fef9e7;
+  border-top: 2px solid #f39c12;
+}
+
+.customer-transfer-form {
+  padding: 20px;
+  background: linear-gradient(135deg, #fef9e7 0%, #fcf3cf 100%);
+  border-radius: 8px;
+  margin: 10px;
+  border: 1px solid #f4d03f;
+}
+
+.customer-transfer-form h4 {
+  margin: 0 0 15px 0;
+  color: #b7950b;
+  font-size: 16px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.customer-transfer-form h4::before {
+  content: "👤";
+  font-size: 18px;
+}
+
+.customer-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 15px;
+}
+
+.customer-transfer-form .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.customer-transfer-form .form-group label {
+  font-weight: 500;
+  color: #b7950b;
+  font-size: 13px;
+}
+
+.customer-input {
+  padding: 10px 12px;
+  border: 1px solid #f4d03f;
+  border-radius: 6px;
+  font-size: 14px;
+  background: white;
+  transition: all 0.2s ease;
+}
+
+.customer-input:focus {
+  outline: none;
+  border-color: #f39c12;
+  box-shadow: 0 0 0 3px rgba(243, 156, 18, 0.1);
+  background: #fefbf3;
+}
+
+.customer-input::placeholder {
+  color: #aab7b8;
+  font-style: italic;
+}
+
+.car-password-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.2em;
+  color: #555;
+  position: absolute;
+  right: 12px;
+  top: 56%;
+  transform: translateY(-50%);
+  padding: 0;
+  z-index: 2;
+}
+
+.form-group {
+  position: relative;
+}
+
+.customer-input {
+  padding-right: 2.2em; /* space for the icon */
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .action-buttons {
+    flex-direction: column;
+    gap: 4px;
+  }
+  
+  .edit-actions {
+    flex-direction: column;
+    gap: 4px;
+  }
+  
+  .edit-btn, .transfer-btn, .save-btn, .cancel-btn, .manage-btn {
+    font-size: 11px;
+    padding: 4px 8px;
+    min-width: 60px;
+  }
+  
+  .action-popup {
+    min-width: 140px;
+    max-width: 180px;
+  }
+  
+  .popup-title {
+    font-size: 11px;
+  }
+  
+  .popup-btn {
+    font-size: 11px;
+    padding: 6px 10px;
+  }
+  
+  .popup-btn i {
+    font-size: 10px;
+  }
+  
+  .edit-input {
+    font-size: 12px;
+    padding: 4px 6px;
+  }
+  
+  .customer-form-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .customer-transfer-form {
+    margin: 5px;
+    padding: 15px;
+  }
+}
+
+/* Hover effects for better UX */
+.car-row:not(.editing) .action-buttons button {
+  opacity: 0.9;
+}
+
+.car-row:not(.editing):hover .action-buttons button {
+  opacity: 1;
+}

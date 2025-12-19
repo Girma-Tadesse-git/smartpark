@@ -1,0 +1,11 @@
+.customer-make-reservation {
+  display: flex;
+  min-height: 100vh;
+}
+.customer-main {
+  flex: 1;
+  padding: 16px;
+}
+.with-sidebar .customer-main {
+  margin-left: 260px;
+}

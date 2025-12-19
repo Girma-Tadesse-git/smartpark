@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebSocket Test - Reservation Expiration</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .status {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            background-color: #f5f5f5;
+        }
+        .connected { background-color: #d4edda; color: #155724; }
+        .disconnected { background-color: #f8d7da; color: #721c24; }
+        .log {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            padding: 10px;
+            height: 300px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 12px;
+        }
+        .expired-reservation {
+            background-color: #fff3cd;
+            border: 2px solid #ffc107;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔄 WebSocket Test - Reservation Expiration Listener</h1>
+    
+    <div id="status" class="status disconnected">
+        <strong>Status:</strong> <span id="connection-status">Connecting...</span><br>
+        <strong>Server:</strong> <span id="server-info">ws://localhost:6001</span><br>
+        <strong>Channel:</strong> reservations<br>
+        <strong>Event:</strong> reservation.expired
+    </div>
+
+    <h3>Console Log:</h3>
+    <div id="log" class="log"></div>
+
+    <h3>Expired Reservations:</h3>
+    <div id="expired-reservations"></div>
+
+    <script src="https://js.pusher.com/8.2.0/pusher.min.js"></script>
+    <script>
+        const log = document.getElementById('log');
+        const statusDiv = document.getElementById('status');
+        const connectionStatus = document.getElementById('connection-status');
+        const expiredReservationsDiv = document.getElementById('expired-reservations');
+
+        function addLog(message) {
+            const timestamp = new Date().toLocaleTimeString();
+            log.innerHTML += `[${timestamp}] ${message}\n`;
+            log.scrollTop = log.scrollHeight;
+            console.log(message);
+        }
+
+        function updateConnectionStatus(connected) {
+            if (connected) {
+                statusDiv.className = 'status connected';
+                connectionStatus.textContent = '✅ Connected & Subscribed';
+            } else {
+                statusDiv.className = 'status disconnected';
+                connectionStatus.textContent = '❌ Disconnected';
+            }
+        }
+
+        // Initialize Pusher connection
+        addLog('🔄 Initializing WebSocket connection...');
+        
+        const pusher = new Pusher('otkx7kzmkofkvu0tetxa', {
+            cluster: 'mt1', // Required by pusher-js but ignored by Reverb
+            wsHost: 'localhost',
+            wsPort: 6001,
+            forceTLS: false,
+            disableStats: true,
+            enabledTransports: ['ws', 'wss'],
+        });
+
+        // Connection events
+        pusher.connection.bind('connected', () => {
+            addLog('✅ Connected to Reverb WebSocket server');
+            updateConnectionStatus(true);
+        });
+
+        pusher.connection.bind('disconnected', () => {
+            addLog('❌ Disconnected from WebSocket server');
+            updateConnectionStatus(false);
+        });
+
+        pusher.connection.bind('error', (error) => {
+            addLog('⚠️ WebSocket connection error: ' + JSON.stringify(error));
+            updateConnectionStatus(false);
+        });
+
+        // Subscribe to reservations channel
+        const channel = pusher.subscribe('reservations');
+
+        channel.bind('pusher:subscription_succeeded', () => {
+            addLog('🎯 Successfully subscribed to reservations channel');
+            updateConnectionStatus(true);
+        });
+
+        channel.bind('pusher:subscription_error', (error) => {
+            addLog('❌ Failed to subscribe to reservations channel: ' + JSON.stringify(error));
+        });
+
+        // Listen for reservation expired events
+        channel.bind('reservation.expired', (data) => {
+            addLog('📢 Reservation expired event received: ' + JSON.stringify(data));
+            
+            const reservation = data.reservation;
+            const expiredDiv = document.createElement('div');
+            expiredDiv.className = 'expired-reservation';
+            expiredDiv.innerHTML = `
+                <h4>🚗 Expired Reservation</h4>
+                <p><strong>Plate:</strong> ${reservation.plate_number || 'N/A'}</p>
+                <p><strong>Reservation ID:</strong> ${reservation.id || 'N/A'}</p>
+                <p><strong>Slot ID:</strong> ${reservation.slot_id || 'N/A'}</p>
+                <p><strong>Status:</strong> <span style="color: #dc3545;">${reservation.status || 'expired'}</span></p>
+                <p><strong>Reserved At:</strong> ${new Date(reservation.reserved_at).toLocaleString()}</p>
+                <p><strong>Expired At:</strong> ${new Date(reservation.expires_at).toLocaleString()}</p>
+                <p><strong>Received At:</strong> ${new Date().toLocaleString()}</p>
+            `;
+            
+            expiredReservationsDiv.insertBefore(expiredDiv, expiredReservationsDiv.firstChild);
+            
+            addLog(`🔹 Processed expired reservation for plate: ${reservation.plate_number}`);
+        });
+
+        addLog('🔌 WebSocket test initialized. Waiting for expired reservation events...');
+    </script>
+</body>
+</html>

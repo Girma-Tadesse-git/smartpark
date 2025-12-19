@@ -1,0 +1,132 @@
+.customer-sidebar {
+  width: 250px;
+  background-color: #2c3e50;
+  color: white;
+  height: 100vh;
+  position: fixed;
+  left: 0;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  transition: width 0.3s ease;
+  margin-top: 110px;
+}
+
+.customer-sidebar.closed {
+  width: 60px;
+}
+
+.sidebar-toggle {
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+}
+
+.sidebar-header {
+  padding: 20px;
+  border-bottom: 1px solid #34495e;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sidebar-header h3 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: #ecf0f1;
+}
+
+.sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  padding: 20px 0;
+  flex-grow: 1;
+}
+
+.sidebar-menu button {
+  background: none;
+  border: none;
+  text-align: left;
+  padding: 15px 20px;
+  color: #bdc3c7;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.sidebar-menu button:hover {
+  background-color: #34495e;
+  color: white;
+}
+
+.sidebar-menu button.active {
+ background: rgba(255, 255, 255, 0.2); /* semi-transparent */
+  backdrop-filter: blur(10px);          /* frosted glass effect */
+  -webkit-backdrop-filter: blur(10px);  /* Safari support */
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+  padding: 20px;
+  color: #fff; /* text stays visible */
+}
+
+.nav-icon {
+  margin-right: 10px;
+  font-size: 18px;
+}
+
+.customer-sidebar.closed .nav-icon {
+  margin-right: 0;
+}
+
+.sidebar-menu .logout-button {
+  margin-top: auto;
+  background-color: #e74c3c;
+  color: white;
+  margin: 20px;
+  border-radius: 4px;
+  text-align: center;
+}
+
+.sidebar-menu .logout-button:hover {
+  background-color: #c0392b;
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+  .customer-sidebar {
+    width: 100%;
+    height: auto;
+    position: relative;
+  }
+  
+  .customer-sidebar.closed {
+    width: 100%;
+  }
+  
+  .sidebar-menu {
+    flex-direction: row;
+    justify-content: space-around;
+    padding: 10px;
+  }
+  
+  .sidebar-menu button {
+    padding: 10px;
+  }
+  
+  .sidebar-toggle {
+    display: none;
+  }
+}

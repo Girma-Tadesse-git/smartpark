@@ -1,0 +1,376 @@
+/* Agent Slots Row Styles */
+.agent-slot-row {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  transition: all 0.3s ease;
+  border-left: 4px solid #e9ecef;
+}
+
+.agent-slot-row:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transform: translateY(-1px);
+}
+
+/* Status-based border colors */
+.agent-slot-status-free {
+  border-left-color: #28a745;
+}
+
+.agent-slot-status-occupied {
+  border-left-color: #dc3545;
+}
+
+.agent-slot-status-maintenance {
+  border-left-color: #ffc107;
+}
+
+.agent-slot-status-unknown {
+  border-left-color: #6c757d;
+}
+
+/* Main Info Section */
+.agent-slot-main-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.agent-slot-number-section {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.agent-slot-number {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.agent-slot-number i {
+  font-size: 1rem;
+}
+
+.agent-slot-number-text {
+  font-size: 1.1rem;
+}
+
+.agent-slot-id {
+  background: #f8f9fa;
+  color: #6c757d;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* Status Section */
+.agent-slot-status-section {
+  display: flex;
+  align-items: center;
+  margin-bottom: 5px;
+}
+
+.agent-slot-status-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-transform: capitalize;
+  letter-spacing: 0.5px;
+}
+
+.agent-slot-status-badge.agent-slot-status-free {
+  background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.agent-slot-status-badge.agent-slot-status-occupied {
+  background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+.agent-slot-status-badge.agent-slot-status-maintenance {
+  background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+  color: #856404;
+  border: 1px solid #ffeaa7;
+}
+
+.agent-slot-status-badge.agent-slot-status-unknown {
+  background: linear-gradient(135deg, #e2e3e5 0%, #d6d8db 100%);
+  color: #383d41;
+  border: 1px solid #d6d8db;
+}
+
+/* Meta Information */
+.agent-slot-meta {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.agent-slot-parking-area,
+.agent-slot-agent {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  color: #6c757d;
+  font-weight: 500;
+}
+
+.agent-slot-parking-area i,
+.agent-slot-agent i {
+  color: #adb5bd;
+  font-size: 0.8rem;
+}
+
+/* Timestamps */
+.agent-slot-timestamps {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.agent-slot-created,
+.agent-slot-updated {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: #6c757d;
+}
+
+.agent-slot-created i,
+.agent-slot-updated i {
+  color: #adb5bd;
+  font-size: 0.8rem;
+}
+
+/* Actions Section */
+.agent-slot-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 15px;
+  min-width: 280px;
+}
+
+.agent-slot-status-controls h5 {
+  margin: 0 0 10px 0;
+  color: #495057;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.agent-slot-status-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.agent-slot-status-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: #f8f9fa;
+  color: #6c757d;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.8rem;
+  font-weight: 600;
+  min-width: 80px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.agent-slot-status-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.agent-slot-status-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.agent-slot-status-btn i {
+  font-size: 1.2rem;
+}
+
+/* Status Button Variants */
+.agent-slot-btn-free {
+  border-color: #28a745;
+  color: #28a745;
+}
+
+.agent-slot-btn-free:hover:not(:disabled) {
+  background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+  color: white;
+  border-color: #28a745;
+}
+
+.agent-slot-btn-free.active {
+  background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+  color: white;
+  border-color: #28a745;
+}
+
+.agent-slot-btn-occupied {
+  border-color: #dc3545;
+  color: #dc3545;
+}
+
+.agent-slot-btn-occupied:hover:not(:disabled) {
+  background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+  color: white;
+  border-color: #dc3545;
+}
+
+.agent-slot-btn-occupied.active {
+  background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+  color: white;
+  border-color: #dc3545;
+}
+
+.agent-slot-btn-maintenance {
+  border-color: #ffc107;
+  color: #856404;
+}
+
+.agent-slot-btn-maintenance:hover:not(:disabled) {
+  background: linear-gradient(135deg, #ffc107 0%, #e0a800 100%);
+  color: white;
+  border-color: #ffc107;
+}
+
+.agent-slot-btn-maintenance.active {
+  background: linear-gradient(135deg, #ffc107 0%, #e0a800 100%);
+  color: white;
+  border-color: #ffc107;
+}
+
+/* Updating State */
+.agent-slot-updating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #667eea;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.agent-slot-updating-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #f3f3f3;
+  border-top: 2px solid #667eea;
+  border-radius: 50%;
+  animation: agentSlotSpin 1s linear infinite;
+}
+
+@keyframes agentSlotSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .agent-slot-row {
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px;
+  }
+
+  .agent-slot-actions {
+    align-items: stretch;
+    min-width: auto;
+    width: 100%;
+  }
+
+  .agent-slot-status-buttons {
+    justify-content: space-between;
+  }
+
+  .agent-slot-status-btn {
+    flex: 1;
+    min-width: auto;
+  }
+
+  .agent-slot-number-section {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .agent-slot-meta,
+  .agent-slot-timestamps {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .agent-slot-row {
+    padding: 12px;
+  }
+
+  .agent-slot-number {
+    font-size: 1rem;
+    padding: 6px 12px;
+  }
+
+  .agent-slot-number-text {
+    font-size: 1rem;
+  }
+
+  .agent-slot-status-badge {
+    font-size: 0.8rem;
+    padding: 6px 12px;
+  }
+
+  .agent-slot-status-buttons {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .agent-slot-status-btn {
+    flex-direction: row;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 12px;
+  }
+
+  .agent-slot-status-btn i {
+    font-size: 1rem;
+  }
+
+  .agent-slot-meta,
+  .agent-slot-timestamps {
+    font-size: 0.8rem;
+  }
+}

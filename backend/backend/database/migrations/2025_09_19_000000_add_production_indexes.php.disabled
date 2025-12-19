@@ -1,0 +1,141 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations for production optimization.
+     * These indexes improve performance on free tier hosting.
+     */
+    public function up(): void
+    {
+        // Add indexes for frequently queried columns
+        
+        // Users table indexes
+        Schema::table('users', function (Blueprint $table) {
+            $table->index('email', 'idx_users_email');
+            $table->index('user_code', 'idx_users_code');
+            $table->index(['role', 'status'], 'idx_users_role_status');
+        });
+
+        // Cars table indexes
+        Schema::table('cars', function (Blueprint $table) {
+            $table->index('plate_number', 'idx_cars_plate');
+            // Removed customer_id index as this column doesn't exist
+        });
+
+        // Parking slots table indexes
+        Schema::table('parking_slots', function (Blueprint $table) {
+            $table->index('user_id', 'idx_parking_slots_user');
+            $table->index('area_name', 'idx_parking_slots_area');
+        });
+
+        // Slots table indexes
+        Schema::table('slots', function (Blueprint $table) {
+            $table->index('parking_slot_id', 'idx_slots_parking_slot');
+            $table->index('status', 'idx_slots_status');
+            $table->index(['parking_slot_id', 'status'], 'idx_slots_parking_status');
+        });
+
+        // Reservations table indexes
+        Schema::table('reservations', function (Blueprint $table) {
+            $table->index('plate_number', 'idx_reservations_plate');
+            $table->index('status', 'idx_reservations_status');
+            $table->index('expires_at', 'idx_reservations_expires');
+            $table->index(['status', 'expires_at'], 'idx_reservations_status_expires');
+            $table->index('slot_id', 'idx_reservations_slot');
+        });
+
+        // Check-ins table indexes
+        Schema::table('checkins', function (Blueprint $table) {
+            $table->index('car_id', 'idx_checkins_car');
+            $table->index('slot_id', 'idx_checkins_slot');
+            $table->index('check_in_time', 'idx_checkins_check_in');
+            $table->index('check_out_time', 'idx_checkins_check_out');
+            $table->index(['car_id', 'check_out_time'], 'idx_checkins_car_checkout');
+        });
+
+        // Payments table indexes
+        Schema::table('payments', function (Blueprint $table) {
+            $table->index('reservation_id', 'idx_payments_reservation');
+            $table->index('checkin_id', 'idx_payments_checkin');
+            $table->index('payment_type', 'idx_payments_type');
+            $table->index('created_at', 'idx_payments_created');
+        });
+
+        // Parking prices table indexes
+        Schema::table('parking_prices', function (Blueprint $table) {
+            $table->index('parking_slot_id', 'idx_pricing_parking_slot');
+        });
+
+        // Customers table indexes
+        Schema::table('customers', function (Blueprint $table) {
+            $table->index('phone', 'idx_customers_phone');
+            $table->index('full_name', 'idx_customers_name');
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        // Drop indexes in reverse order
+        Schema::table('customers', function (Blueprint $table) {
+            $table->dropIndex('idx_customers_phone');
+            $table->dropIndex('idx_customers_name');
+        });
+
+        Schema::table('parking_prices', function (Blueprint $table) {
+            $table->dropIndex('idx_pricing_parking_slot');
+        });
+
+        Schema::table('payments', function (Blueprint $table) {
+            $table->dropIndex('idx_payments_reservation');
+            $table->dropIndex('idx_payments_checkin');
+            $table->dropIndex('idx_payments_type');
+            $table->dropIndex('idx_payments_created');
+        });
+
+        Schema::table('checkins', function (Blueprint $table) {
+            $table->dropIndex('idx_checkins_car');
+            $table->dropIndex('idx_checkins_slot');
+            $table->dropIndex('idx_checkins_check_in');
+            $table->dropIndex('idx_checkins_check_out');
+            $table->dropIndex('idx_checkins_car_checkout');
+        });
+
+        Schema::table('reservations', function (Blueprint $table) {
+            $table->dropIndex('idx_reservations_plate');
+            $table->dropIndex('idx_reservations_status');
+            $table->dropIndex('idx_reservations_expires');
+            $table->dropIndex('idx_reservations_status_expires');
+            $table->dropIndex('idx_reservations_slot');
+        });
+
+        Schema::table('slots', function (Blueprint $table) {
+            $table->dropIndex('idx_slots_parking_slot');
+            $table->dropIndex('idx_slots_status');
+            $table->dropIndex('idx_slots_parking_status');
+        });
+
+        Schema::table('parking_slots', function (Blueprint $table) {
+            $table->dropIndex('idx_parking_slots_user');
+            $table->dropIndex('idx_parking_slots_area');
+        });
+
+        Schema::table('cars', function (Blueprint $table) {
+            $table->dropIndex('idx_cars_plate');
+            // Removed customer_id index as this column doesn't exist
+        });
+
+        Schema::table('users', function (Blueprint $table) {
+            $table->dropIndex('idx_users_email');
+            $table->dropIndex('idx_users_code');
+            $table->dropIndex('idx_users_role_status');
+        });
+    }
+};

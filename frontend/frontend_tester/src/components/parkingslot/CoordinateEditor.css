@@ -1,0 +1,448 @@
+/* Coordinate Editor Modal Styles */
+.coordinate-editor-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: 20px;
+}
+
+.coordinate-editor-modal {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  max-width: 700px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+}
+
+.coordinate-editor-header {
+  padding: 20px 24px 0;
+  border-bottom: 1px solid #e9ecef;
+  margin-bottom: 20px;
+}
+
+.coordinate-editor-header h3 {
+  margin: 0 0 5px 0;
+  color: #2c3e50;
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.coordinate-editor-subtitle {
+  margin: 0 0 15px 0;
+  color: #6c757d;
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+.coordinate-editor-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #6c757d;
+  padding: 5px;
+  line-height: 1;
+  transition: color 0.2s ease;
+}
+
+.coordinate-editor-close:hover {
+  color: #333;
+}
+
+.coordinate-editor-close:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.coordinate-editor-content {
+  padding: 0 24px 24px;
+}
+
+/* Controls */
+.coordinate-editor-controls {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.coordinate-btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.coordinate-btn-primary {
+  background-color: #007bff;
+  color: white;
+}
+
+.coordinate-btn-primary:hover:not(:disabled) {
+  background-color: #0056b3;
+  transform: translateY(-1px);
+}
+
+.coordinate-btn-secondary {
+  background-color: #6c757d;
+  color: white;
+}
+
+.coordinate-btn-secondary:hover:not(:disabled) {
+  background-color: #545b62;
+  transform: translateY(-1px);
+}
+
+.coordinate-btn-danger {
+  background-color: #dc3545;
+  color: white;
+}
+
+.coordinate-btn-danger:hover:not(:disabled) {
+  background-color: #c82333;
+  transform: translateY(-1px);
+}
+
+.coordinate-btn-success {
+  background-color: #28a745;
+  color: white;
+}
+
+.coordinate-btn-success:hover:not(:disabled) {
+  background-color: #218838;
+  transform: translateY(-1px);
+}
+
+.coordinate-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Coordinate Inputs */
+.coordinate-inputs {
+  margin-bottom: 20px;
+}
+
+.coordinate-input-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 10px;
+}
+
+.coordinate-input-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.coordinate-input-col label {
+  margin-bottom: 5px;
+  font-weight: 500;
+  color: #333;
+  font-size: 0.9rem;
+}
+
+.coordinate-input-col input {
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  transition: border-color 0.2s ease;
+}
+
+.coordinate-input-col input:focus {
+  border-color: #007bff;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+.coordinate-input-col input:disabled {
+  background-color: #f8f9fa;
+  cursor: not-allowed;
+}
+
+.coordinate-display {
+  background-color: #d4edda;
+  color: #155724;
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  margin-top: 10px;
+  font-family: monospace;
+}
+
+/* Map Search */
+.coordinate-map-search {
+  margin-bottom: 20px;
+}
+
+.coordinate-search-input-container {
+  position: relative;
+  margin-bottom: 10px;
+}
+
+.coordinate-search-input-container input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 2px solid #ddd;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  background-color: #fff;
+  transition: border-color 0.2s ease;
+}
+
+.coordinate-search-input-container input:focus {
+  border-color: #007bff;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+.coordinate-search-input-container input:disabled {
+  background-color: #f8f9fa;
+  cursor: not-allowed;
+}
+
+.coordinate-search-loading {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  color: #6c757d;
+  font-size: 0.8rem;
+}
+
+.coordinate-search-results {
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  max-height: 180px;
+  overflow-y: auto;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.coordinate-search-result-item {
+  padding: 12px;
+  cursor: pointer;
+  border-bottom: 1px solid #f0f0f0;
+  transition: background-color 0.2s ease;
+}
+
+.coordinate-search-result-item:last-child {
+  border-bottom: none;
+}
+
+.coordinate-search-result-item:hover {
+  background-color: #f8f9fa;
+}
+
+.coordinate-search-result-name {
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 2px;
+  font-size: 0.9rem;
+}
+
+.coordinate-search-result-coords {
+  font-size: 0.8rem;
+  color: #6c757d;
+  font-family: monospace;
+}
+
+.coordinate-search-action {
+  text-align: center;
+  padding: 10px;
+  background-color: #e8f5e9;
+  border-radius: 6px;
+  border: 1px solid #c3e6cb;
+}
+
+/* Search Suggestion Styles - Google Maps style */
+.coordinate-search-suggestion {
+  background-color: #fff3cd;
+  border: 1px solid #ffd32a;
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+  font-size: 0.85rem;
+  position: relative;
+}
+
+.coordinate-suggestion-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.coordinate-suggestion-text {
+  flex: 1;
+  color: #856404;
+  line-height: 1.4;
+}
+
+.coordinate-suggestion-link {
+  background: none;
+  border: none;
+  color: #007bff;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: inherit;
+  font-style: italic;
+  padding: 0;
+  margin: 0;
+}
+
+.coordinate-suggestion-link:hover {
+  color: #0056b3;
+}
+
+.coordinate-suggestion-accept,
+.coordinate-suggestion-dismiss {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  transition: background-color 0.2s ease;
+  line-height: 1;
+  min-width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.coordinate-suggestion-accept {
+  color: #28a745;
+}
+
+.coordinate-suggestion-accept:hover {
+  background-color: #d4edda;
+}
+
+.coordinate-suggestion-dismiss {
+  color: #dc3545;
+}
+
+.coordinate-suggestion-dismiss:hover {
+  background-color: #f8d7da;
+}
+
+/* Similarity Score Styles */
+.coordinate-similarity-score {
+  float: right;
+  background-color: #007bff;
+  color: white;
+  font-size: 0.7rem;
+  padding: 2px 6px;
+  border-radius: 10px;
+  font-weight: 500;
+  margin-left: 8px;
+}
+
+.coordinate-search-result-item:hover .coordinate-similarity-score {
+  background-color: #0056b3;
+}
+
+/* Map */
+.coordinate-map-container {
+  margin-bottom: 20px;
+}
+
+.coordinate-map-instructions {
+  color: #6c757d;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+  text-align: center;
+  padding: 8px;
+  background-color: #f8f9fa;
+  border-radius: 4px;
+}
+
+.coordinate-map {
+  width: 100%;
+  height: 300px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+/* Action Buttons */
+.coordinate-editor-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  padding-top: 20px;
+  border-top: 1px solid #e9ecef;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .coordinate-editor-overlay {
+    padding: 10px;
+  }
+  
+  .coordinate-editor-modal {
+    max-height: 95vh;
+  }
+  
+  .coordinate-editor-header {
+    padding: 15px 20px 0;
+  }
+  
+  .coordinate-editor-content {
+    padding: 0 20px 20px;
+  }
+  
+  .coordinate-input-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  
+  .coordinate-editor-controls {
+    flex-direction: column;
+  }
+  
+  .coordinate-btn {
+    justify-content: center;
+  }
+  
+  .coordinate-editor-actions {
+    flex-direction: column-reverse;
+  }
+  
+  .coordinate-map {
+    height: 250px;
+  }
+}
+
+@media (max-width: 480px) {
+  .coordinate-editor-header h3 {
+    font-size: 1.2rem;
+  }
+  
+  .coordinate-map {
+    height: 200px;
+  }
+}

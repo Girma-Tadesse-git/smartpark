@@ -1,0 +1,85 @@
+.reservation-management {
+  display: flex;
+  min-height: 100vh;
+  background-color: #f8f9fa;
+}
+
+.reservation-content {
+  flex: 1;
+  margin-left: 250px;
+  transition: margin-left 0.3s ease;
+  padding: 2rem;
+  overflow-x: auto;
+}
+
+.reservation-content.sidebar-closed {
+  margin-left: 70px;
+}
+
+.active-reservations,
+.expired-reservations {
+  background: white;
+  border-radius: 0.75rem;
+  padding: 2rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.active-reservations h2,
+.expired-reservations h2 {
+  color: #2c3e50;
+  margin-bottom: 1rem;
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+.active-reservations p,
+.expired-reservations p {
+  color: #6c757d;
+  margin-bottom: 2rem;
+  font-size: 1rem;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+  .reservation-content {
+    margin-left: 200px;
+  }
+  
+  .reservation-content.sidebar-closed {
+    margin-left: 60px;
+  }
+}
+
+@media (max-width: 768px) {
+  .reservation-content {
+    margin-left: 0;
+    padding: 1rem;
+  }
+  
+  .reservation-content.sidebar-closed {
+    margin-left: 0;
+  }
+  
+  .active-reservations,
+  .expired-reservations {
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .reservation-content {
+    padding: 0.5rem;
+    margin-bottom: 60px; /* Account for mobile sidebar */
+  }
+  
+  .active-reservations,
+  .expired-reservations {
+    padding: 1rem;
+    border-radius: 0.5rem;
+  }
+  
+  .active-reservations h2,
+  .expired-reservations h2 {
+    font-size: 1.5rem;
+  }
+}

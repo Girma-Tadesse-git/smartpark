@@ -1,0 +1,195 @@
+/* Clean Professional CSS for Individual Slots - Complete Rewrite */
+
+/* Individual Slots Section */
+.individual-slots-section {
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e5e7eb;
+}
+
+.individual-slots-section h3 {
+  color: #1f2937;
+  margin-bottom: 20px;
+  font-size: 20px;
+  font-weight: 600;
+  padding-left: 12px;
+  border-left: 4px solid #3b82f6;
+}
+
+/* Table Container */
+.individual-slots-table-container {
+  overflow-x: auto;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+/* Table */
+.individual-slots-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+}
+
+/* Table Header */
+.individual-slots-table thead {
+  background: #f9fafb;
+}
+
+.individual-slots-table th {
+  padding: 16px 20px;
+  text-align: center;
+  color: #333;
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border-bottom: 2px solid #e5e7eb;
+  background: #F8F9FA;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  position: relative;
+}
+
+/* Table Body */
+.individual-slots-table tbody tr {
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.individual-slots-table tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+.individual-slots-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.individual-slots-table td {
+  padding: 16px;
+  text-align: center;
+  vertical-align: middle;
+  font-size: 14px;
+  color: #374151;
+}
+
+/* Slot Number Column */
+.individual-slot-number {
+  font-weight: 600;
+  font-size: 16px;
+  color: #1f2937;
+}
+
+/* Status Badge */
+.individual-status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.individual-status-badge.free {
+  background-color: #dcfce7;
+  color: #16a34a;
+  border: 1px solid #bbf7d0;
+}
+
+.individual-status-badge.occupied {
+  background-color: #fee2e2;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+}
+
+.individual-status-badge.unknown {
+  background-color: #f3f4f6;
+  color: #6b7280;
+  border: 1px solid #d1d5db;
+}
+
+/* Action Buttons */
+.individual-action-buttons {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+}
+
+.individual-status-button {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  font-weight: 500;
+  font-size: 11px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  text-transform: uppercase;
+}
+
+.individual-status-button:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.individual-status-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.individual-status-button.free {
+  background-color: #22c55e;
+  color: #ffffff;
+}
+
+.individual-status-button.occupied {
+  background-color: #f59e0b;
+  color: #ffffff;
+}
+
+/* Row Status Indicators */
+.individual-slot-row {
+  position: relative;
+}
+
+.individual-slot-row.free {
+  background-color: rgba(34, 197, 94, 0.05);
+}
+
+.individual-slot-row.occupied {
+  background-color: rgba(239, 68, 68, 0.05);
+}
+
+/* Messages */
+.individual-no-slots-message,
+.individual-selection-prompt {
+  text-align: center;
+  padding: 40px 20px;
+  background-color: #f9fafb;
+  border-radius: 8px;
+  color: #6b7280;
+  border: 2px dashed #d1d5db;
+  font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .individual-slots-section {
+    padding: 16px;
+  }
+  
+  .individual-slots-table th,
+  .individual-slots-table td {
+    padding: 8px;
+    font-size: 12px;
+  }
+  
+  .individual-action-buttons {
+    flex-direction: column;
+    gap: 4px;
+  }
+  
+  .individual-status-button {
+    font-size: 10px;
+    padding: 4px 8px;
+  }
+}

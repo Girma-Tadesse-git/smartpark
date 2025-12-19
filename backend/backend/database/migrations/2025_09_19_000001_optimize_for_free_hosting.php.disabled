@@ -1,0 +1,109 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\DB;
+
+return new class extends Migration
+{
+    /**
+     * Run optimizations for free hosting tiers.
+     * Focuses on reducing storage and improving performance.
+     */
+    public function up(): void
+    {
+        // Optimize table engines for better performance on limited resources
+        if (config('database.default') === 'mysql') {
+            // Set optimal MySQL settings for free tiers
+            DB::statement('SET innodb_buffer_pool_size = 64M');
+            DB::statement('SET max_connections = 50');
+            
+            // Optimize existing tables
+            $tables = [
+                'users', 'cars', 'parking_slots', 'slots', 'reservations', 
+                'checkins', 'payments', 'parking_prices', 'customers'
+            ];
+            
+            foreach ($tables as $table) {
+                // Optimize table structure
+                DB::statement("OPTIMIZE TABLE {$table}");
+                
+                // Analyze table for better query planning
+                DB::statement("ANALYZE TABLE {$table}");
+            }
+        }
+
+        // Create cleanup procedures for free tier storage management
+        DB::unprepared("
+            CREATE EVENT IF NOT EXISTS cleanup_old_logs
+            ON SCHEDULE EVERY 1 DAY
+            STARTS CURRENT_TIMESTAMP
+            DO
+            BEGIN
+                -- Clean up old job records (keep last 100)
+                DELETE FROM jobs WHERE id NOT IN (
+                    SELECT id FROM (
+                        SELECT id FROM jobs ORDER BY id DESC LIMIT 100
+                    ) AS keep_jobs
+                );
+                
+                -- Clean up old cache entries (older than 1 day)
+                DELETE FROM cache WHERE created_at < NOW() - INTERVAL 1 DAY;
+                
+                -- Clean up expired personal access tokens
+                DELETE FROM personal_access_tokens WHERE expires_at < NOW();
+                
+                -- Clean up old failed jobs (older than 7 days)
+                DELETE FROM failed_jobs WHERE failed_at < NOW() - INTERVAL 7 DAY;
+            END
+        ");
+
+        // Create view for optimized reservation queries
+        DB::statement("
+            CREATE OR REPLACE VIEW active_reservations AS
+            SELECT 
+                r.*,
+                s.slot_number,
+                ps.area_name,
+                c.full_name as customer_name,
+                c.phone as customer_phone
+            FROM reservations r
+            JOIN slots s ON r.slot_id = s.id
+            JOIN parking_slots ps ON s.parking_slot_id = ps.id
+            LEFT JOIN cars car ON r.plate_number = car.plate_number
+            LEFT JOIN customers c ON car.customer_id = c.id
+            WHERE r.status IN ('confirmed', 'checked_in')
+        ");
+
+        // Create view for current occupancy status
+        DB::statement("
+            CREATE OR REPLACE VIEW current_occupancy AS
+            SELECT 
+                ps.id as parking_slot_id,
+                ps.area_name,
+                ps.user_id,
+                COUNT(s.id) as total_slots,
+                SUM(CASE WHEN s.status = 'free' THEN 1 ELSE 0 END) as free_slots,
+                SUM(CASE WHEN s.status = 'occupied' THEN 1 ELSE 0 END) as occupied_slots,
+                SUM(CASE WHEN s.status = 'reserved' THEN 1 ELSE 0 END) as reserved_slots,
+                ROUND((SUM(CASE WHEN s.status != 'free' THEN 1 ELSE 0 END) / COUNT(s.id)) * 100, 2) as occupancy_rate
+            FROM parking_slots ps
+            LEFT JOIN slots s ON ps.id = s.parking_slot_id
+            GROUP BY ps.id, ps.area_name, ps.user_id
+        ");
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        // Drop created views
+        DB::statement("DROP VIEW IF EXISTS active_reservations");
+        DB::statement("DROP VIEW IF EXISTS current_occupancy");
+        
+        // Drop cleanup event
+        DB::statement("DROP EVENT IF EXISTS cleanup_old_logs");
+    }
+};

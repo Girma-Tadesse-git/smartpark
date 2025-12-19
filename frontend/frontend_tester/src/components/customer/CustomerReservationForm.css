@@ -1,0 +1,119 @@
+.customer-reservation {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 20px;
+  position: relative;
+  background: #f8f9fa;
+  border-radius: 12px;
+}
+
+.customer-reservation-header {
+  background: linear-gradient(90deg, #4285f4 0%, #34a853 100%);
+  padding: 20px 18px;
+  border-radius: 10px;
+  color: #fff;
+  margin-bottom: 18px;
+  box-shadow: 0 8px 32px rgba(66,133,244,0.08);
+}
+
+.customer-reservation-header h2 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+}
+.customer-reservation .form-group {
+  margin-bottom: 12px;
+}
+.slots-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 8px;
+}
+.slot {
+  border: 1px solid #ddd;
+  padding: 8px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.slot.selected { border-color: #007bff; }
+
+/* Map + list layout improvements to avoid overlapping */
+.map-and-list {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  flex-wrap: nowrap;
+}
+
+/* Left column (map) */
+.map-and-list > div:first-child {
+  flex: 1 1 68%;
+  min-width: 800px; /* ensure the map is at least 800px wide */
+  min-height: 800px;
+  height: 800px; /* larger map height for a better view */
+  position: relative; /* so absolute children are positioned relative to this container */
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(66,133,244,0.06);
+  background: rgba(255,255,255,0.6);
+}
+
+/* Responsive: allow the right column to wrap below the map on narrow screens */
+@media (max-width: 1000px) {
+  .map-and-list {
+    flex-wrap: wrap;
+  }
+  .map-and-list > div:first-child {
+    min-width: 100%;
+    width: 100%;
+  }
+  .map-and-list > div:last-child {
+    width: 100%;
+    max-height: 800px;
+  }
+}
+
+/* Ensure Leaflet map fills its container */
+.map-and-list .leaflet-container {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+/* Right column (list) */
+.map-and-list > div:last-child {
+  width: 360px;
+  max-height: 800px;
+  overflow-y: auto;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+}
+
+/* Autocomplete and search dropdowns should appear above map controls */
+.autocomplete-dropdown,
+.map-search-results,
+.map-and-list > div:first-child > div[style] {
+  position: absolute;
+  z-index: 1500;
+  left: 12px;
+  top: 56px;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+  border-radius: 6px;
+  padding: 8px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+/* Small spinner positioning */
+.spinner-small {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #eee;
+  border-top: 2px solid #333;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}

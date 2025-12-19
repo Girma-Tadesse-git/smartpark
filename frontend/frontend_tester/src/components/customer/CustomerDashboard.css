@@ -1,0 +1,885 @@
+/* Stunning Glass Morphism Customer Dashboard */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --customer-dashboard-primary: #6e0677;
+  --customer-dashboard-secondary: #D946EF;
+  --customer-dashboard-accent: #06B6D4;
+  --customer-dashboard-glass-bg: rgba(255, 255, 255, 0.15);
+  --customer-dashboard-glass-border: rgba(255, 255, 255, 0.2);
+  --customer-dashboard-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+  --customer-dashboard-shadow-hover: 0 12px 40px rgba(31, 38, 135, 0.5);
+}
+
+/* Container Layout */
+.customer-dashboard-container {
+  margin-left: 250px;
+  min-height: 100vh;
+
+  background-size: 400% 400%;
+  animation: customer-dashboard-gradient-shift 15s ease infinite;
+  position: relative;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  transition: margin-left 0.3s ease;
+}
+
+@keyframes customer-dashboard-gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.customer-dashboard-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+              radial-gradient(circle at 80% 20%, rgba(248, 248, 248, 0.3) 0%, transparent 50%),
+              radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.3) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.customer-dashboard-container.sidebar-collapsed {
+  margin-left: 60px;
+}
+
+.dashboard-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem;
+  position: relative;
+  z-index: 1;
+  animation: customer-dashboard-fadeInUp 1s ease-out;
+}
+
+@keyframes customer-dashboard-fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Header */
+.dashboard-headerr{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 3rem;
+  background: var(--customer-dashboard-glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--customer-dashboard-glass-border);
+  border-radius: 24px;
+  padding: 2.5rem;
+  box-shadow: var(--customer-dashboard-shadow);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  
+}
+
+.dashboard-headerr:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--customer-dashboard-shadow-hover);
+}
+
+.dashboard-headerr::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, 
+    transparent,
+    var(--customer-dashboard-secondary),
+    var(--customer-dashboard-accent),
+    transparent
+  );
+}
+
+.header-left h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  background: rgb(20, 20, 20);
+  /* background: linear-gradient(135deg, 
+    #ffffff 0%, 
+    #f8fafc 25%, 
+    #e2e8f0 50%, 
+    #ffffff 75%,
+    #f1f5f9 100% 
+  );*/
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0 0 0.5rem 0;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  text-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+}
+
+.header-left p {
+  color: rgba(20, 19, 19, 0.8);
+  font-size: 1.2rem;
+  margin: 0;
+  font-weight: 400;
+}
+
+.welcome-text {
+  background: linear-gradient(135deg, 
+    var(--customer-dashboard-secondary), 
+    #A855F7
+  );
+  color: white;
+  padding: 1rem 2rem;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 1rem;
+  box-shadow: 0 8px 32px rgba(168, 85, 247, 0.4);
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+}
+
+.welcome-text::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s ease;
+}
+
+.welcome-text:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 12px 40px rgba(168, 85, 247, 0.6);
+}
+
+.welcome-text:hover::before {
+  left: 100%;
+}
+
+/* Loading & Error States */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  background: var(--customer-dashboard-glass-bg);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--customer-dashboard-glass-border);
+  border-radius: 24px;
+  box-shadow: var(--customer-dashboard-shadow);
+}
+
+.spinner {
+  width: 60px;
+  height: 60px;
+  border: 4px solid rgba(255, 255, 255, 0.2);
+  border-top: 4px solid var(--customer-dashboard-secondary);
+  border-radius: 50%;
+  animation: customer-dashboard-spin 1s linear infinite;
+  margin-bottom: 1.5rem;
+  filter: drop-shadow(0 0 10px rgba(168, 85, 247, 0.5));
+}
+
+@keyframes customer-dashboard-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-container p {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.1rem;
+  margin: 0;
+  font-weight: 500;
+}
+
+.error-message {
+  background: var(--customer-dashboard-glass-bg);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #fef2f2;
+  padding: 2rem;
+  border-radius: 20px;
+  text-align: center;
+  margin: 2rem 0;
+  box-shadow: 0 8px 32px rgba(239, 68, 68, 0.2);
+}
+
+.retry-button {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: white;
+  border: none;
+  padding: 0.8rem 2rem;
+  border-radius: 50px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 1rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4);
+}
+
+.retry-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(239, 68, 68, 0.6);
+}
+
+/* Activity Container & Cards */
+.activity-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.vehicle-info,
+.checkin-overview,
+.reservation-overview {
+  background: var(--customer-dashboard-glass-bg);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid var(--customer-dashboard-glass-border);
+  border-radius: 24px;
+  padding: 2.5rem;
+  box-shadow: var(--customer-dashboard-shadow);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+
+.vehicle-info::before,
+.checkin-overview::before,
+.reservation-overview::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, 
+    var(--customer-dashboard-secondary),
+    var(--customer-dashboard-accent),
+    #A855F7
+  );
+}
+
+.vehicle-info:hover,
+.checkin-overview:hover,
+.reservation-overview:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--customer-dashboard-shadow-hover);
+}
+
+.vehicle-info h2,
+.checkin-overview h2,
+.reservation-overview h2 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: white;
+  margin: 0 0 2rem 0;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.vehicle-info h2::before {
+  content: '🚗';
+  font-size: 1.5rem;
+  padding: 0.8rem;
+  background: linear-gradient(135deg, #3B82F6, var(--customer-dashboard-accent));
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+}
+
+.checkin-overview h2::before {
+  content: '📊';
+  font-size: 1.5rem;
+  padding: 0.8rem;
+  background: linear-gradient(135deg, #059669, #10B981);
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+}
+
+.reservation-overview h2::before {
+  content: '📅';
+  font-size: 1.5rem;
+  padding: 0.8rem;
+  background: linear-gradient(135deg, var(--customer-dashboard-secondary), #EC4899);
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(168, 85, 247, 0.4);
+}
+
+/* Info Grid & Items */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.info-item {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 2rem;
+  border-radius: 20px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.info-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(135deg, 
+    var(--customer-dashboard-secondary),
+    var(--customer-dashboard-accent)
+  );
+  transform: scaleY(0);
+  transition: transform 0.3s ease;
+}
+
+.info-item:hover {
+  transform: translateY(-5px) scale(1.02);
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.info-item:hover::before {
+  transform: scaleY(1);
+}
+
+.info-label {
+  display: block;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.8rem;
+}
+
+.info-value {
+  display: block;
+  color: white;
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Pagination & States */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  padding: 2rem;
+  background: var(--customer-dashboard-glass-bg);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--customer-dashboard-glass-border);
+  border-radius: 24px;
+  box-shadow: var(--customer-dashboard-shadow);
+}
+
+.pagination button {
+  background: linear-gradient(135deg,rgb(165, 24, 184),rgb(94, 3, 117));
+  color: white;
+  color: rgb(253, 249, 255);
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: 50px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+  box-shadow: 0 4px 15px rgba(168, 85, 247, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.pagination button:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(168, 85, 247, 0.5);
+}
+
+.pagination button:disabled {
+  background: rgba(255, 255, 255, 0.1);
+  cursor: not-allowed;
+  opacity: 0.5;
+  box-shadow: none;
+}
+
+.pagination span {
+  color: white;
+  font-weight: 600;
+  padding: 1rem 1.5rem;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50px;
+  font-size: 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+.no-history {
+  text-align: center;
+  padding: 4rem 2rem;
+  background: var(--customer-dashboard-glass-bg);
+  backdrop-filter: blur(20px);
+  border: 2px dashed rgba(255, 255, 255, 0.3);
+  border-radius: 24px;
+  margin: 2rem 0;
+}
+
+.no-history::before {
+  content: '📋';
+  font-size: 4rem;
+  display: block;
+  margin-bottom: 1.5rem;
+  opacity: 0.7;
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.3));
+}
+
+.no-history p {
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0;
+  font-weight: 500;
+}
+
+.loading {
+  text-align: center;
+  padding: 2.5rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 1.1rem;
+  background: var(--customer-dashboard-glass-bg);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--customer-dashboard-glass-border);
+  border-radius: 24px;
+  box-shadow: var(--customer-dashboard-shadow);
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .customer-dashboard-container { margin-left: 60px; }
+}
+
+@media (max-width: 768px) {
+  .customer-dashboard-container { margin-left: 0; padding-top: 60px; }
+  .dashboard-container { padding: 1.5rem; }
+  .dashboard-headerr { flex-direction: column; gap: 1.5rem; align-items: center; text-align: center; padding: 2rem; }
+  .header-left h1 { font-size: 2.5rem; }
+  .welcome-text { width: 100%; }
+  .info-grid { grid-template-columns: 1fr; }
+  .vehicle-info, .checkin-overview, .reservation-overview { padding: 2rem; }
+  .pagination { flex-direction: column; gap: 1rem; }
+  .pagination button { width: 100%; }
+}
+
+@media (max-width: 480px) {
+  .dashboard-container { padding: 1rem; }
+  .header-left h1 { font-size: 2rem; }
+  .vehicle-info, .checkin-overview, .reservation-overview { padding: 1.5rem; }
+  .info-item { padding: 1.5rem; }
+  .info-value { font-size: 1.5rem; }
+  .vehicle-info h2, .checkin-overview h2, .reservation-overview h2 { font-size: 1.5rem; }
+}
+
+/* Loading States */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid var(--customer-dashboard-gray-200);
+  border-top: 4px solid var(--customer-dashboard-primary);
+  border-radius: 50%;
+  animation: customer-dashboard-spin 1s linear infinite;
+  margin-bottom: 20px;
+}
+
+@keyframes customer-dashboard-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-container p {
+  color: var(--customer-dashboard-gray-600);
+  font-size: 18px;
+  margin: 0;
+  font-weight: 500;
+}
+
+/* Error States */
+.error-message {
+  background: linear-gradient(135deg, #fee2e2, #fecaca);
+  border: 1px solid #f87171;
+  color: var(--customer-dashboard-error);
+  padding: 24px;
+  border-radius: 16px;
+  text-align: center;
+  margin: 24px 0;
+  box-shadow: 0 10px 25px rgba(239, 68, 68, 0.15);
+}
+
+.retry-button {
+  background: var(--customer-dashboard-error);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 16px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+}
+
+.retry-button:hover {
+  background: #dc2626;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(239, 68, 68, 0.4);
+}
+
+/* Activity Container */
+.activity-container {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* Card Styles */
+.vehicle-info,
+.checkin-overview,
+.reservation-overview {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.vehicle-info::before,
+.checkin-overview::before,
+.reservation-overview::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--customer-dashboard-primary), var(--customer-dashboard-secondary), var(--customer-dashboard-accent));
+}
+
+.vehicle-info:hover,
+.checkin-overview:hover,
+.reservation-overview:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+}
+
+.vehicle-info h2,
+.checkin-overview h2,
+.reservation-overview h2 {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--customer-dashboard-gray-800);
+  margin: 0 0 24px 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.vehicle-info h2::before {
+  content: '🚗';
+  font-size: 24px;
+  padding: 8px;
+  background: linear-gradient(135deg, var(--customer-dashboard-primary), var(--customer-dashboard-accent));
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.checkin-overview h2::before {
+  content: '📊';
+  font-size: 24px;
+  padding: 8px;
+  background: linear-gradient(135deg, var(--customer-dashboard-secondary), var(--customer-dashboard-primary));
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.reservation-overview h2::before {
+  content: '📅';
+  font-size: 24px;
+  padding: 8px;
+  background: linear-gradient(135deg, var(--customer-dashboard-accent), var(--customer-dashboard-secondary));
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Info Grid */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.info-item {
+  background: linear-gradient(135deg, var(--customer-dashboard-gray-50), rgba(255, 255, 255, 0.8));
+  padding: 24px;
+  border-radius: 16px;
+  border: 1px solid var(--customer-dashboard-gray-200);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.info-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(135deg, var(--customer-dashboard-primary), var(--customer-dashboard-accent));
+  transform: scaleY(0);
+  transition: transform 0.3s ease;
+}
+
+.info-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+  background: white;
+}
+
+.info-item:hover::before {
+  transform: scaleY(1);
+}
+
+.info-label {
+  display: block;
+  color: var(--customer-dashboard-gray-500);
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+}
+
+.info-value {
+  display: block;
+  color: var(--customer-dashboard-gray-900);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Pagination */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-top: 32px;
+  padding: 24px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.pagination button {
+  background: linear-gradient(135deg,rgb(165, 24, 184),rgb(94, 3, 117));
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 14px;
+  box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+}
+
+.pagination button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4);
+}
+
+.pagination button:disabled {
+  background: linear-gradient(135deg,rgb(165, 24, 184),rgb(94, 3, 117));
+  cursor: not-allowed;
+  opacity: 0.6;
+  box-shadow: none;
+}
+
+.pagination span {
+  color: var(--customer-dashboard-gray-700);
+  font-weight: 600;
+  padding: 12px 20px;
+  background: var(--customer-dashboard-gray-100);
+  border-radius: 12px;
+  font-size: 14px;
+  border: 1px solid var(--customer-dashboard-gray-200);
+}
+
+/* No History State */
+.no-history {
+  text-align: center;
+  padding: 60px 32px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border-radius: 20px;
+  border: 2px dashed var(--customer-dashboard-gray-300);
+  margin: 32px 0;
+  position: relative;
+}
+
+.no-history::before {
+  content: '📋';
+  font-size: 48px;
+  display: block;
+  margin-bottom: 16px;
+  opacity: 0.7;
+}
+
+.no-history p {
+  font-size: 18px;
+  color: var(--customer-dashboard-gray-500);
+  margin: 0;
+  font-weight: 500;
+}
+
+/* Loading States for Individual Sections */
+.loading {
+  text-align: center;
+  padding: 32px;
+  color: var(--customer-dashboard-gray-500);
+  font-size: 18px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .customer-dashboard-container {
+    margin-left: 60px;
+  }
+}
+
+@media (max-width: 768px) {
+  .customer-dashboard-container {
+    margin-left: 0;
+    padding-top: 60px;
+  }
+  
+  .dashboard-container {
+    padding: 20px;
+  }
+  
+  .dashboard-headerr {
+    flex-direction: column;
+    gap: 20px;
+    align-items: stretch;
+    padding: 24px;
+  }
+  
+  .header-left h1 {
+    font-size: 28px;
+    text-align: center;
+  }
+  
+  .welcome-text {
+    text-align: center;
+  }
+  
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .vehicle-info,
+  .checkin-overview,
+  .reservation-overview {
+    padding: 24px;
+  }
+  
+  .pagination {
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .pagination button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-container {
+    padding: 16px;
+  }
+  
+  .header-left h1 {
+    font-size: 24px;
+  }
+  
+  .vehicle-info,
+  .checkin-overview,
+  .reservation-overview {
+    padding: 20px;
+  }
+  
+  .info-item {
+    padding: 20px;
+  }
+  
+  .info-value {
+    font-size: 20px;
+  }
+  
+  .vehicle-info h2,
+  .checkin-overview h2,
+  .reservation-overview h2 {
+    font-size: 20px;
+  }
+}

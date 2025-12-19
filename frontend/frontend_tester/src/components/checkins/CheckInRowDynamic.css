@@ -1,0 +1,209 @@
+/* Dynamic row update animations */
+.slot-row {
+  transition: background-color 0.3s ease;
+}
+
+.slot-row.updating {
+  background-color: #fff3cd;
+  border-left: 3px solid #ffc107;
+}
+
+.slot-row.success {
+  background-color: #d4edda;
+  border-left: 3px solid #28a745;
+}
+
+.slot-row.error {
+  background-color: #f8d7da;
+  border-left: 3px solid #dc3545;
+}
+
+@keyframes successPulse {
+  0% {
+    background-color: #d4edda;
+  }
+  50% {
+    background-color: #c3e6cb;
+  }
+  100% {
+    background-color: #d4edda;
+  }
+}
+
+@keyframes errorShake {
+  0%, 100% {
+    border-left-color: #dc3545;
+  }
+  50% {
+    border-left-color: #ff6b7a;
+  }
+}
+
+/* Button loading state */
+.button-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.button-loading .spinner {
+  width: 6px;
+  height: 7px;
+  border: 2px solid transparent;
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* Processing button state (fallback) */
+.action-button.processing {
+  position: relative;
+  width: 90px;
+  overflow: hidden;
+  height: 37px;
+}
+
+
+
+/* Ensure consistent button width */
+.action-button {
+  min-width: 90px !important;
+  text-align: center;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Enhanced visual feedback */
+.car-plate-input:disabled {
+  background-color: #f8f9fa;
+  opacity: 0.7;
+}
+
+
+
+/* Fixed table layout to prevent overflow during state changes */
+.slots-table {
+  table-layout: fixed !important;
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* Ensure content doesn't overflow in fixed columns */
+.slots-table td {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  position: relative;
+}
+
+/* Allow action buttons column to wrap content */
+.slots-table td:nth-child(4) {
+  white-space: normal;
+  overflow: visible;
+}
+
+/* Prevent row expansion during state changes */
+.slot-row {
+  height: auto;
+  min-height: 50px;
+}
+
+.slot-row.updating,
+.slot-row.success,
+.slot-row.error {
+  height: auto;
+  min-height: 50px;
+}
+
+.action-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Row hover effect */
+.slot-row:hover {
+  background-color: #f8f9fa;
+}
+
+.slot-row:hover .action-button:not(:disabled) {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .action-button {
+    min-width: 90px !important;
+    font-size: 14px;
+    padding: 6px 12px;
+  }
+  
+  .slots-table th:nth-child(1),
+  .slots-table td:nth-child(1) {
+    width: 100px;
+    max-width: 70px;
+    min-width: 50px;
+  }
+  
+  .slots-table th:nth-child(2),
+  .slots-table td:nth-child(2) {
+    width: 80px;
+    max-width: 80px;
+    min-width: 60px;
+  }
+  
+  .slots-table th:nth-child(3),
+  .slots-table td:nth-child(3) {
+    width: 120px;
+    max-width: 120px;
+    min-width: 100px;
+  }
+}
+
+@media (max-width: 480px) {
+  .action-button {
+    min-width: 80px !important;
+    font-size: 12px;
+    padding: 5px 10px;
+  }
+  
+  .action-buttons {
+    flex-direction: column;
+    gap: 5px;
+  }
+  
+  .slots-table th:nth-child(1),
+  .slots-table td:nth-child(1) {
+    width: 60px;
+    max-width: 60px;
+    min-width: 40px;
+  }
+  
+  .slots-table th:nth-child(2),
+  .slots-table td:nth-child(2) {
+    width: 80px;
+    max-width: 80px;
+    min-width: 60px;
+  }
+  
+  .slots-table th:nth-child(3),
+  .slots-table td:nth-child(3) {
+    width: 100px;
+    max-width: 100px;
+    min-width: 80px;
+  }
+  
+  .car-plate-input {
+    padding: 6px 8px;
+    font-size: 14px;
+  }
+}
